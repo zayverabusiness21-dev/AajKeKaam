@@ -1,0 +1,72 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.aajkekaam.app"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="23"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+11-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:2:1-72
+11-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:2:18-70
+12    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+12-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:3:1-74
+12-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:3:18-72
+13    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+13-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:4:1-76
+13-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:4:18-74
+14
+15    <application
+15-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:5:1-13:15
+16        android:debuggable="true"
+17        android:extractNativeLibs="false"
+18        android:icon="@mipmap/ic_launcher"
+18-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:5:74-108
+19        android:label="Aaj Ke Kaam"
+19-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:5:46-73
+20        android:roundIcon="@mipmap/ic_launcher_round"
+20-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:5:109-154
+21        android:theme="@style/AppTheme" >
+21-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:5:14-45
+22        <activity
+22-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:6:1-8:12
+23            android:name="com.aajkekaam.app.MainActivity"
+23-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:6:11-39
+24            android:exported="true" >
+24-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:6:40-63
+25            <intent-filter>
+25-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:7:1-142
+26                <action android:name="android.intent.action.MAIN" />
+26-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:7:16-67
+26-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:7:24-65
+27
+28                <category android:name="android.intent.category.LAUNCHER" />
+28-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:7:67-126
+28-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:7:77-124
+29            </intent-filter>
+30        </activity>
+31
+32        <receiver
+32-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:9:1-67
+33            android:name="com.aajkekaam.app.AlarmReceiver"
+33-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:9:11-40
+34            android:exported="false" />
+34-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:9:41-65
+35        <receiver
+35-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:10:1-12:12
+36            android:name="com.aajkekaam.app.BootReceiver"
+36-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:10:11-39
+37            android:exported="true" >
+37-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:10:40-63
+38            <intent-filter>
+38-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:11:1-93
+39                <action android:name="android.intent.action.BOOT_COMPLETED" />
+39-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:11:16-77
+39-->/workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:11:24-75
+40            </intent-filter>
+41        </receiver>
+42    </application>
+43
+44</manifest>

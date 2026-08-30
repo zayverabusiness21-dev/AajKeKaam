@@ -1,0 +1,201 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#16140f"><title>Aaj Ke Kaam</title><style>
+body{margin:0;background:#16140f;color:#f0ece0;font-family:Arial;padding:16px}
+main{max-width:560px;margin:auto}
+.gold{color:#d4af37}
+h1{font-size:22px;margin:4px 0 16px}
+.card{background:#1e1c15;border:1px solid #322e22;border-radius:14px;padding:14px;margin:10px 0}
+input,button{padding:11px;border-radius:9px;border:1px solid #322e22;background:#100f0b;color:#f0ece0;font-size:15px;box-sizing:border-box}
+input{width:100%;margin-bottom:8px}
+button{background:#d4af37;color:#16140f;font-weight:bold;border:none;cursor:pointer;width:100%}
+button.sec{background:#100f0b;color:#f0ece0;border:1px solid #322e22;width:auto;padding:8px 14px;margin:0 4px}
+.row{display:flex;gap:8px}
+.row input{flex:1}
+.tasks{margin-top:10px}
+.task{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.task.done .ttitle{text-decoration:line-through;opacity:0.5}
+.ttitle{font-size:16px;font-weight:bold}
+.tmeta{font-size:12px;color:#a89f8a;margin-top:2px}
+.tactions{display:flex;gap:6px}
+.tactions button{width:auto;padding:6px 10px;font-size:13px}
+.del{background:#3a1c1c!important;color:#f0ece0!important}
+.summary{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.weeknav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.empty{text-align:center;color:#a89f8a;padding:20px 0}
+</style></head><body>
+<main>
+<h1><span class="gold">Aaj</span> Ke Kaam</h1>
+
+<div class="card">
+<input id="title" placeholder="Task ka naam likho...">
+<div class="row">
+<input id="date" type="date">
+<input id="time" type="time">
+</div>
+<button onclick="add()">+ Task Add Karo</button>
+</div>
+
+<div class="card">
+<div class="weeknav">
+<button class="sec" onclick="wk(-1)">◀ Pichla</button>
+<span id="weeklabel" class="gold"></span>
+<button class="sec" onclick="wk(1)">Agla ▶</button>
+</div>
+<div class="summary">
+<span id="summaryText"></span>
+</div>
+</div>
+
+<div id="list" class="tasks"></div>
+
+</main>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+let weekOffset = 0;
+
+function save(){
+  localStorage.setItem('tasks', JSON.stringify(tasks));
+}
+
+function uid(){
+  return 't' + Date.now() + Math.floor(Math.random()*1000);
+}
+
+function todayIso(){
+  let d = new Date();
+  return d.toISOString().slice(0,10);
+}
+
+function add(){
+  let titleEl = document.getElementById('title');
+  let dateEl = document.getElementById('date');
+  let timeEl = document.getElementById('time');
+
+  let title = titleEl.value.trim();
+  if(!title) return;
+
+  let date = dateEl.value || todayIso();
+  let time = timeEl.value || '';
+
+  let task = {
+    id: uid(),
+    title: title,
+    date: date,
+    time: time,
+    done: false,
+    createdAt: Date.now(),
+    completedAt: null
+  };
+
+  tasks.push(task);
+  save();
+
+  if(window.AndroidBridge && time){
+    try{ AndroidBridge.scheduleReminder(task.id, task.title, task.date, task.time); }catch(e){}
+  }
+
+  titleEl.value = '';
+  timeEl.value = '';
+  render();
+}
+
+function toggle(id){
+  let t = tasks.find(x => x.id === id);
+  if(!t) return;
+
+  t.done = !t.done;
+  t.completedAt = t.done ? Date.now() : null;
+  save();
+
+  if(window.AndroidBridge){
+    try{
+      if(t.done){
+        AndroidBridge.cancelReminder(t.id);
+      } else if(t.time){
+        AndroidBridge.scheduleReminder(t.id, t.title, t.date, t.time);
+      }
+    }catch(e){}
+  }
+
+  render();
+}
+
+function del(id){
+  tasks = tasks.filter(x => x.id !== id);
+  save();
+
+  if(window.AndroidBridge){
+    try{ AndroidBridge.cancelReminder(id); }catch(e){}
+  }
+
+  render();
+}
+
+function wk(dir){
+  weekOffset += dir;
+  render();
+}
+
+function getWeekRange(){
+  let now = new Date();
+  now.setDate(now.getDate() + weekOffset * 7);
+  let day = now.getDay();
+  let monday = new Date(now);
+  monday.setDate(now.getDate() - ((day + 6) % 7));
+  let sunday = new Date(monday);
+  sunday.setDate(monday.getDate() + 6);
+  return {start: monday, end: sunday};
+}
+
+function fmt(d){
+  return d.toLocaleDateString('en-GB', {day:'2-digit', month:'short'});
+}
+
+function summary(){
+  let range = getWeekRange();
+  let inRange = tasks.filter(t => {
+    let td = new Date(t.date);
+    return td >= range.start && td <= range.end;
+  });
+  let doneCount = inRange.filter(t => t.done).length;
+  return `${doneCount}/${inRange.length} tasks complete is hafte`;
+}
+
+function render(){
+  let range = getWeekRange();
+  document.getElementById('weeklabel').innerText = fmt(range.start) + ' - ' + fmt(range.end);
+  document.getElementById('summaryText').innerText = summary();
+
+  let list = document.getElementById('list');
+  let inRange = tasks.filter(t => {
+    let td = new Date(t.date);
+    return td >= range.start && td <= range.end;
+  }).sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time));
+
+  if(inRange.length === 0){
+    list.innerHTML = '<div class="empty">Is hafte koi task nahi hai</div>';
+    return;
+  }
+
+  list.innerHTML = inRange.map(t => `
+    <div class="card task ${t.done ? 'done' : ''}">
+      <div>
+        <div class="ttitle">${escapeHtml(t.title)}</div>
+        <div class="tmeta">${t.date}${t.time ? ' • ' + t.time + ' 🔔' : ''}</div>
+      </div>
+      <div class="tactions">
+        <button class="sec" onclick="toggle('${t.id}')">${t.done ? '↺' : '✓'}</button>
+        <button class="sec del" onclick="del('${t.id}')">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function escapeHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+document.getElementById('date').value = todayIso();
+render();
+</script>
+</body></html>

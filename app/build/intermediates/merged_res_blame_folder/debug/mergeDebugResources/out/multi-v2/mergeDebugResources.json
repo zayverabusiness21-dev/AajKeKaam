@@ -1,0 +1,26 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.aajkekaam.app-debug-4:/values_values.arsc.flat",
+            "map": [
+                {
+                    "source": "/workspaces/AajKeKaam/app/src/main/res/values/styles.xml",
+                    "from": {
+                        "startLines": "0",
+                        "startColumns": "11",
+                        "startOffsets": "11",
+                        "endColumns": "286",
+                        "endOffsets": "286"
+                    },
+                    "to": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "279",
+                        "endOffsets": "330"
+                    }
+                }
+            ]
+        }
+    ]
+}

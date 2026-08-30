@@ -1,0 +1,81 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:1:1-13:26
+INJECTED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:1:1-13:26
+INJECTED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:1:1-13:26
+INJECTED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:1:1-13:26
+	package
+		INJECTED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:1:11-69
+uses-permission#android.permission.POST_NOTIFICATIONS
+ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:2:1-72
+	android:name
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:2:18-70
+uses-permission#android.permission.SCHEDULE_EXACT_ALARM
+ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:3:1-74
+	android:name
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:3:18-72
+uses-permission#android.permission.RECEIVE_BOOT_COMPLETED
+ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:4:1-76
+	android:name
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:4:18-74
+application
+ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:5:1-13:15
+INJECTED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:5:1-13:15
+	android:extractNativeLibs
+		INJECTED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml
+	android:label
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:5:46-73
+	android:roundIcon
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:5:109-154
+	android:icon
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:5:74-108
+	android:theme
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:5:14-45
+activity#com.aajkekaam.app.MainActivity
+ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:6:1-8:12
+	android:exported
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:6:40-63
+	android:name
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:6:11-39
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:7:1-142
+action#android.intent.action.MAIN
+ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:7:16-67
+	android:name
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:7:24-65
+category#android.intent.category.LAUNCHER
+ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:7:67-126
+	android:name
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:7:77-124
+receiver#com.aajkekaam.app.AlarmReceiver
+ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:9:1-67
+	android:exported
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:9:41-65
+	android:name
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:9:11-40
+receiver#com.aajkekaam.app.BootReceiver
+ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:10:1-12:12
+	android:exported
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:10:40-63
+	android:name
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:10:11-39
+intent-filter#action:name:android.intent.action.BOOT_COMPLETED
+ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:11:1-93
+action#android.intent.action.BOOT_COMPLETED
+ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:11:16-77
+	android:name
+		ADDED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml:11:24-75
+uses-sdk
+INJECTED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml
+INJECTED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /workspaces/AajKeKaam/app/src/main/AndroidManifest.xml

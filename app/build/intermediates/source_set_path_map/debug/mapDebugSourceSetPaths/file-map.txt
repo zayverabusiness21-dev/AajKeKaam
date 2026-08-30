@@ -1,0 +1,7 @@
+com.aajkekaam.app-pngs-0 /workspaces/AajKeKaam/app/build/generated/res/pngs/debug
+com.aajkekaam.app-resValues-1 /workspaces/AajKeKaam/app/build/generated/res/resValues/debug
+com.aajkekaam.app-packageDebugResources-2 /workspaces/AajKeKaam/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+com.aajkekaam.app-packageDebugResources-3 /workspaces/AajKeKaam/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+com.aajkekaam.app-debug-4 /workspaces/AajKeKaam/app/build/intermediates/merged_res/debug/mergeDebugResources
+com.aajkekaam.app-debug-5 /workspaces/AajKeKaam/app/src/debug/res
+com.aajkekaam.app-main-6 /workspaces/AajKeKaam/app/src/main/res
